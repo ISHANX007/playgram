@@ -1,0 +1,8 @@
+.git
+node_modules
+test
+.github
+.env
+playgram.config.json
+service-account*.json
+playgram-state.json

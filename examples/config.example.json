@@ -1,0 +1,53 @@
+{
+  "telegram": {
+    "token": "env:TELEGRAM_BOT_TOKEN",
+    "chatId": -1001234567890,
+    "admins": [123456789]
+  },
+  "google": {
+    "serviceAccountFile": "./service-account.json"
+  },
+  "apps": [
+    {
+      "packageName": "com.example.app",
+      "name": "My App",
+      "reviews": { "minStars": 1, "maxStars": 5, "translateTo": "en" },
+      "autopilot": {
+        "enabled": true,
+        "track": "production",
+        "steps": [1, 2, 5, 10, 20, 50, 100],
+        "minHoursBetweenSteps": 24,
+        "requireApproval": true
+      },
+      "guard": {
+        "enabled": true,
+        "action": "halt",
+        "maxUserPerceivedCrashRate": 1.09,
+        "maxUserPerceivedAnrRate": 0.47,
+        "minUsers": 200,
+        "windowHours": 24
+      }
+    }
+  ],
+  "replyTemplates": [
+    { "name": "Thanks", "text": "Thank you so much for the review, {name}! We are glad you enjoy {app}." },
+    { "name": "Sorry, fixing it", "text": "Sorry about this, {name}. We are looking into it and will fix it in an update soon." },
+    { "name": "Need details", "text": "Hi {name}, sorry for the trouble! Could you email us your phone model and what happened? We want to fix it." }
+  ],
+  "ai": {
+    "enabled": false,
+    "baseUrl": "https://api.openai.com/v1",
+    "apiKey": "env:OPENAI_API_KEY",
+    "model": "gpt-4o-mini",
+    "signature": "- The My App team",
+    "instructions": "We are a two person team. Version 3.2 fixes the login bug."
+  },
+  "schedule": {
+    "reviewsEveryMinutes": 10,
+    "releasesEveryMinutes": 30,
+    "digestAtHour": 9,
+    "timezone": "Asia/Kolkata"
+  },
+  "stateFile": "./playgram-state.json",
+  "dryRun": false
+}

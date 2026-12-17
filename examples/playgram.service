@@ -1,0 +1,21 @@
+# Example systemd unit. Copy to /etc/systemd/system/playgram.service, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now playgram
+[Unit]
+Description=playgram - Google Play Console in Telegram
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=playgram
+WorkingDirectory=/opt/playgram
+EnvironmentFile=/opt/playgram/.env
+ExecStart=/usr/bin/env playgram start
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/playgram
+
+[Install]
+WantedBy=multi-user.target

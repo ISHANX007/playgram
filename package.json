@@ -1,0 +1,55 @@
+{
+  "name": "playgram",
+  "version": "0.1.0",
+  "description": "Google Play Console in your Telegram: reply to reviews, control staged rollouts, and auto-halt bad releases when crash or ANR rates spike. Self-hosted, zero dependencies.",
+  "type": "module",
+  "bin": {
+    "playgram": "bin/playgram.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "start": "node bin/playgram.js start",
+    "demo": "node bin/playgram.js demo",
+    "test": "node --test --test-concurrency=1 test/unit/*.test.js test/e2e/*.test.js",
+    "test:unit": "node --test --test-concurrency=1 test/unit/*.test.js",
+    "test:e2e": "node --test --test-concurrency=1 test/e2e/*.test.js",
+    "lint": "node scripts/lint.js"
+  },
+  "keywords": [
+    "google-play",
+    "play-console",
+    "telegram",
+    "telegram-bot",
+    "android",
+    "staged-rollout",
+    "app-reviews",
+    "crash-rate",
+    "release-management",
+    "self-hosted"
+  ],
+  "author": "Ishan Nayak (https://github.com/ISHANX007)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ISHANX007/playgram.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ISHANX007/playgram/issues"
+  },
+  "homepage": "https://github.com/ISHANX007/playgram#readme"
+}

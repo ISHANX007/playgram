@@ -1,0 +1,13 @@
+node_modules/
+*.log
+.env
+.env.*
+# your settings and secrets
+playgram.config.json
+service-account*.json
+*-service-account.json
+playgram-state.json
+*.tmp
+.DS_Store
+coverage/
+*.tgz

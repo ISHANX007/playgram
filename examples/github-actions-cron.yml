@@ -1,0 +1,51 @@
+# Example: run playgram from GitHub Actions every 15 minutes, no server needed.
+# Put this file in a PRIVATE repository as .github/workflows/playgram.yml and add these secrets:
+#   TELEGRAM_BOT_TOKEN     your bot token
+#   PLAYGRAM_CONFIG_JSON   the contents of playgram.config.json
+#   GOOGLE_SERVICE_ACCOUNT the contents of the service account JSON key
+# The state (which reviews were already posted, autopilot timers) is kept in the Actions cache.
+# Buttons you press are handled on the next run, so expect up to 15 minutes delay.
+name: playgram
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: playgram
+  cancel-in-progress: false
+
+jobs:
+  once:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: playgram-state.json
+          key: playgram-state-${{ github.run_id }}
+          restore-keys: playgram-state-
+
+      - name: Run playgram once
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          PLAYGRAM_CONFIG_JSON: ${{ secrets.PLAYGRAM_CONFIG_JSON }}
+          GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
+        run: |
+          umask 077
+          printf '%s' "$PLAYGRAM_CONFIG_JSON" > playgram.config.json
+          printf '%s' "$GOOGLE_SERVICE_ACCOUNT" > service-account.json
+          npx --yes github:ISHANX007/playgram once
+
+      - name: Save state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: playgram-state.json
+          key: playgram-state-${{ github.run_id }}
